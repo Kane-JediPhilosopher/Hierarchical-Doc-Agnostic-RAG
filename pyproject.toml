@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hierarchical-rag-refactor"
+version = "0.1.0"
+description = "Deterministic three-tier document RAG pipeline"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Agnes Tan An Heng"},
+    {name = "Chong Jin An"},
+    {name = "Eunice Tan Xuan Xuan"},
+]
+requires-python = ">=3.10"
+dependencies = [
+    "langchain-core>=0.3,<1",
+    "langchain-text-splitters>=0.3,<1",
+    "pydantic>=2,<3",
+]
+
+[project.optional-dependencies]
+runtime = [
+    "langchain-chroma>=0.2,<1",
+    "langchain-community>=0.3,<1",
+    "pypdf>=5,<7",
+    "pdf2image>=1.17,<2",
+    "pytesseract>=0.3,<1",
+]
+nim = [
+    "langchain-openai>=0.3,<1",
+    "python-dotenv>=1,<2",
+]
+ocr = [
+    "pymupdf>=1.24,<2",
+    "rapidocr-onnxruntime>=1.4,<2",
+]
+embedding = [
+    "sentence-transformers>=3,<6",
+]
+test = ["pytest>=8,<10"]
+
+[project.urls]
+Repository = "https://github.com/Kane-JediPhilosopher/Hierarchical-Doc-Agnostic-RAG"
+Issues = "https://github.com/Kane-JediPhilosopher/Hierarchical-Doc-Agnostic-RAG/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q --basetemp=.pytest_tmp"
+testpaths = ["tests"]
+pythonpath = ["src"]

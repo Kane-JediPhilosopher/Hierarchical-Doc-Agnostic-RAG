@@ -1,0 +1,484 @@
+{
+  "label": "raw_chunks_cosine",
+  "mode": "raw",
+  "index": "full_docs_v1_local_cosine",
+  "query_count": 19,
+  "metrics": {
+    "auto_route_precision_macro": 0.7647058823529411,
+    "auto_route_recall_macro": 0.8529411764705882,
+    "auto_route_f1_macro": 0.7843137254901961,
+    "positive_route_recall_macro": 0.9666666666666667,
+    "positive_evidence_recall_macro": 0.9666666666666667,
+    "negative_rejection_accuracy": 0.0,
+    "evidence_term_hit_rate": 0.8666666666666667,
+    "exact_route_set_accuracy": 0.631578947368421,
+    "latency_ms_p50": 27.629000134766102,
+    "latency_ms_p95": 165.21070012822747
+  },
+  "queries": [
+    {
+      "id": "mental_schizophrenia",
+      "scope": "auto",
+      "expected_titles": [
+        "Mental Health Handbook"
+      ],
+      "selected_titles": [
+        "Mental Health Handbook"
+      ],
+      "evidence_titles": [
+        "Mental Health Handbook"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 99.77,
+      "warnings": []
+    },
+    {
+      "id": "mental_depression",
+      "scope": "auto",
+      "expected_titles": [
+        "Mental Health Handbook"
+      ],
+      "selected_titles": [
+        "Mental Health Handbook"
+      ],
+      "evidence_titles": [
+        "Mental Health Handbook"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 20.96,
+      "warnings": []
+    },
+    {
+      "id": "mental_family_support",
+      "scope": "auto",
+      "expected_titles": [
+        "Mental Health Handbook"
+      ],
+      "selected_titles": [
+        "Mental Health Handbook"
+      ],
+      "evidence_titles": [
+        "Mental Health Handbook"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 15.74,
+      "warnings": []
+    },
+    {
+      "id": "mental_gad7",
+      "scope": "auto",
+      "expected_titles": [
+        "Mental Health Handbook"
+      ],
+      "selected_titles": [
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "evidence_titles": [
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 0.5,
+      "route_recall": 1.0,
+      "route_f1": 0.6666666666666666,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_f1": 0.6666666666666666,
+      "term_hit": 1.0,
+      "latency_ms": 158.17,
+      "warnings": []
+    },
+    {
+      "id": "ip_inventorship",
+      "scope": "auto",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 22.78,
+      "warnings": []
+    },
+    {
+      "id": "ip_generated_inventions",
+      "scope": "auto",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 29.97,
+      "warnings": []
+    },
+    {
+      "id": "ip_data",
+      "scope": "auto",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 18.82,
+      "warnings": []
+    },
+    {
+      "id": "ip_hello_tractor",
+      "scope": "auto",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 0.5,
+      "route_recall": 1.0,
+      "route_f1": 0.6666666666666666,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_f1": 0.6666666666666666,
+      "term_hit": 1.0,
+      "latency_ms": 16.59,
+      "warnings": []
+    },
+    {
+      "id": "ethics_values",
+      "scope": "auto",
+      "expected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "evidence_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 88.57,
+      "warnings": []
+    },
+    {
+      "id": "ethics_monitoring",
+      "scope": "auto",
+      "expected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "evidence_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 354.32,
+      "warnings": []
+    },
+    {
+      "id": "ethics_policy_action",
+      "scope": "auto",
+      "expected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence",
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 0.5,
+      "route_recall": 1.0,
+      "route_f1": 0.6666666666666666,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_f1": 0.6666666666666666,
+      "term_hit": 0.0,
+      "latency_ms": 149.53,
+      "warnings": []
+    },
+    {
+      "id": "ethics_human_oversight",
+      "scope": "auto",
+      "expected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence",
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 0.5,
+      "route_recall": 1.0,
+      "route_f1": 0.6666666666666666,
+      "evidence_precision": 0.5,
+      "evidence_recall": 1.0,
+      "evidence_f1": 0.6666666666666666,
+      "term_hit": 1.0,
+      "latency_ms": 21.63,
+      "warnings": []
+    },
+    {
+      "id": "multi_policy_ethics",
+      "scope": "auto",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 0.5,
+      "route_f1": 0.6666666666666666,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "evidence_f1": 0.6666666666666666,
+      "term_hit": 1.0,
+      "latency_ms": 21.55,
+      "warnings": []
+    },
+    {
+      "id": "multi_patents_rights",
+      "scope": "auto",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 1.0,
+      "latency_ms": 90.68,
+      "warnings": []
+    },
+    {
+      "id": "multi_wellbeing",
+      "scope": "auto",
+      "expected_titles": [
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence",
+        "Mental Health Handbook"
+      ],
+      "evidence_titles": [
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": 0.0,
+      "latency_ms": 112.0,
+      "warnings": []
+    },
+    {
+      "id": "all_overview",
+      "scope": "all",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence",
+        "Mental Health Handbook"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": null,
+      "latency_ms": 22.69,
+      "warnings": []
+    },
+    {
+      "id": "all_common",
+      "scope": "all",
+      "expected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "selected_titles": [
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence",
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 1.0,
+      "route_recall": 1.0,
+      "route_f1": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_f1": 1.0,
+      "term_hit": null,
+      "latency_ms": 19.36,
+      "warnings": []
+    },
+    {
+      "id": "negative_aliens",
+      "scope": "auto",
+      "expected_titles": [],
+      "selected_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "evidence_titles": [
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 0.0,
+      "route_recall": 0.0,
+      "route_f1": 0.0,
+      "evidence_precision": 0.0,
+      "evidence_recall": 0.0,
+      "evidence_f1": 0.0,
+      "term_hit": null,
+      "latency_ms": 165.21,
+      "warnings": []
+    },
+    {
+      "id": "negative_quantum",
+      "scope": "auto",
+      "expected_titles": [],
+      "selected_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Recommendation on the Ethics of Artificial Intelligence",
+        "Mental Health Handbook"
+      ],
+      "evidence_titles": [
+        "Getting the Innovation Ecosystem Ready for AI - An IP Policy Toolkit",
+        "Mental Health Handbook",
+        "Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "document_count": 12,
+      "route_precision": 0.0,
+      "route_recall": 0.0,
+      "route_f1": 0.0,
+      "evidence_precision": 0.0,
+      "evidence_recall": 0.0,
+      "evidence_f1": 0.0,
+      "term_hit": null,
+      "latency_ms": 27.63,
+      "warnings": []
+    }
+  ]
+}
