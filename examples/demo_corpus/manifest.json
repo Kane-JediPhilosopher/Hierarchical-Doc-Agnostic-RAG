@@ -1,0 +1,42 @@
+{
+  "corpus_name": "curated_demo_corpus_v1",
+  "documents": [
+    {
+      "file": "pdfs/creative_commons_style_guide_2019.pdf",
+      "title": "Creative Commons Style Guide | 2019",
+      "creator": "Victoria Heath for Creative Commons",
+      "pages": 18,
+      "bytes": 1011432,
+      "sha256": "1a66e4c7fdf00b8648f00908f71149a41e03ceb9587a7bd136ff5ba6d652d4bc",
+      "source_url": "https://creativecommons.org/wp-content/uploads/2019/10/Creative-Commons-Style-Guide-2019.pdf",
+      "license": "CC BY 4.0, except where otherwise noted",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "file": "pdfs/state_of_the_commons_2022.pdf",
+      "title": "State of the Commons: 2022",
+      "creator": "Creative Commons",
+      "pages": 14,
+      "bytes": 1547850,
+      "sha256": "f463819535d819c4bc47723bc9cd1793adea15462956b12d4ab704ef330de072",
+      "source_url": "https://creativecommons.org/wp-content/uploads/2023/04/State-of-the-Commons-2022-for-Digital-Sharing-1.0.pdf",
+      "license": "CC BY 4.0, except where otherwise noted; cover art CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modified": false
+    },
+    {
+      "file": "pdfs/nist_ai_rmf_1_0.pdf",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "creator": "National Institute of Standards and Technology",
+      "pages": 48,
+      "bytes": 1946127,
+      "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "publication_url": "https://doi.org/10.6028/NIST.AI.100-1",
+      "license": "Public domain in the United States as a U.S. federal publication; credit requested",
+      "reuse_guidance_url": "https://www.nist.gov/nist-research-library/library-faqs",
+      "modified": false
+    }
+  ]
+}

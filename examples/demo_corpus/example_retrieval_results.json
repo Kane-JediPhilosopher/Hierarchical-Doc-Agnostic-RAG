@@ -1,0 +1,38 @@
+{
+  "run_date": "2026-11-30",
+  "corpus": "curated_demo_corpus_v1",
+  "query_set": "retrieval_cases.json",
+  "query_count": 9,
+  "api_calls": false,
+  "configuration": {
+    "summary_backend": "local extractive",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "distance_metric": "cosine",
+    "source_chunks": 105,
+    "leaf_summaries": 105,
+    "top_level_summaries": 3,
+    "indexed_records": 213
+  },
+  "hierarchical": {
+    "auto_route_precision_macro": 0.875,
+    "auto_route_recall_macro": 1.0,
+    "positive_route_recall_macro": 1.0,
+    "positive_evidence_recall_macro": 1.0,
+    "negative_rejection_accuracy": 1.0,
+    "exact_route_set_accuracy": 0.7777777778
+  },
+  "raw_chunk_baseline": {
+    "auto_route_precision_macro": 0.625,
+    "auto_route_recall_macro": 0.875,
+    "positive_route_recall_macro": 1.0,
+    "positive_evidence_recall_macro": 1.0,
+    "negative_rejection_accuracy": 0.0,
+    "exact_route_set_accuracy": 0.4444444444
+  },
+  "observations": [
+    "The hierarchical retriever found every expected document for positive automatic-routing cases.",
+    "The out-of-domain car-maintenance query was rejected by hierarchical retrieval but not by raw chunk search.",
+    "Two annual-report queries conservatively included the related Creative Commons style guide in addition to the expected annual report.",
+    "This is a small, development-time demonstration set rather than a blind benchmark."
+  ]
+}

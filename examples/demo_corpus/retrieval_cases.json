@@ -1,0 +1,84 @@
+[
+  {
+    "id": "style-typefaces",
+    "query": "Which typefaces does Creative Commons recommend for headings and body text?",
+    "expected_titles": [
+      "creative_commons_style_guide_2019"
+    ],
+    "scope": "auto",
+    "kind": "narrow"
+  },
+  {
+    "id": "style-photography",
+    "query": "What guidance is given for photography used in Creative Commons marketing materials?",
+    "expected_titles": [
+      "creative_commons_style_guide_2019"
+    ],
+    "scope": "auto",
+    "kind": "narrow-paraphrase"
+  },
+  {
+    "id": "annual-report-anniversary",
+    "query": "How did Creative Commons mark its twentieth anniversary in 2022?",
+    "expected_titles": [
+      "state_of_the_commons_2022"
+    ],
+    "scope": "auto",
+    "kind": "narrow"
+  },
+  {
+    "id": "annual-report-programs",
+    "query": "What work did Creative Commons report in open culture, open science, and open education?",
+    "expected_titles": [
+      "state_of_the_commons_2022"
+    ],
+    "scope": "auto",
+    "kind": "narrow-multisection"
+  },
+  {
+    "id": "nist-core-functions",
+    "query": "What four functions organize the NIST AI RMF Core?",
+    "expected_titles": [
+      "nist_ai_rmf_1_0"
+    ],
+    "scope": "auto",
+    "kind": "narrow-exact"
+  },
+  {
+    "id": "nist-trustworthiness",
+    "query": "Which characteristics does NIST associate with trustworthy AI systems?",
+    "expected_titles": [
+      "nist_ai_rmf_1_0"
+    ],
+    "scope": "auto",
+    "kind": "narrow-paraphrase"
+  },
+  {
+    "id": "creative-commons-identity",
+    "query": "Across the Creative Commons publications, how are the organization's identity, mission, and public communication described?",
+    "expected_titles": [
+      "creative_commons_style_guide_2019",
+      "state_of_the_commons_2022"
+    ],
+    "scope": "auto",
+    "kind": "multi-document"
+  },
+  {
+    "id": "collection-responsibility",
+    "query": "Across all sources, how is responsible practice framed in communication, knowledge sharing, and technology governance?",
+    "expected_titles": [
+      "creative_commons_style_guide_2019",
+      "state_of_the_commons_2022",
+      "nist_ai_rmf_1_0"
+    ],
+    "scope": "all",
+    "kind": "collection-wide"
+  },
+  {
+    "id": "negative-car-maintenance",
+    "query": "What is the recommended procedure for replacing a car battery?",
+    "expected_titles": [],
+    "scope": "auto",
+    "kind": "negative"
+  }
+]

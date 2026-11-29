@@ -416,8 +416,13 @@ class HierarchicalRetriever:
         else:
             titles = self._choose_titles(query, routed_keywords, warnings)
         if not titles:
+            message = (
+                "The index contains no document titles."
+                if not self.all_titles
+                else "No document met the automatic routing threshold."
+            )
             return RetrievalResult(
-                [], [], warnings + ["No indexed document titles were found."], scope
+                [], [], warnings + [message], scope
             )
 
         if scope == "all" or len(titles) > 1:

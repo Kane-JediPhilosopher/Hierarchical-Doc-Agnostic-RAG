@@ -44,13 +44,40 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", default="current")
     parser.add_argument("--mode", choices=("hierarchical", "raw"), default="hierarchical")
+    parser.add_argument(
+        "--queries",
+        type=Path,
+        default=Path("evaluation/queries.json"),
+        help="Query-set JSON path relative to the project root",
+    )
+    parser.add_argument(
+        "--index-directory",
+        type=Path,
+        default=Path("full_index/v1/vector_store_local_cosine"),
+        help="Chroma persistence path relative to the project root",
+    )
+    parser.add_argument(
+        "--collection-name",
+        default="full_docs_v1_local_cosine",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="Report path relative to the project root",
+    )
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    queries = json.loads((root / "evaluation" / "queries.json").read_text())
+    queries_path = args.queries if args.queries.is_absolute() else root / args.queries
+    index_path = (
+        args.index_directory
+        if args.index_directory.is_absolute()
+        else root / args.index_directory
+    )
+    queries = json.loads(queries_path.read_text(encoding="utf-8"))
     store = Chroma(
-        collection_name="full_docs_v1_local_cosine",
+        collection_name=args.collection_name,
         embedding_function=MiniLMEmbeddings(),
-        persist_directory=str(root / "full_index" / "v1" / "vector_store_local_cosine"),
+        persist_directory=str(index_path),
     )
     retriever = HierarchicalRetriever(store)
     rows = []
@@ -71,13 +98,13 @@ def main() -> int:
             result = retriever.retrieve(item["query"], search_scope=item["scope"])
         latency = (time.perf_counter() - started) * 1000
         latencies.append(latency)
-        expected = set(item["relevant_titles"])
+        expected = set(item.get("relevant_titles", item.get("expected_titles", [])))
         selected = set(result.selected_titles)
         evidence_titles = {str(doc.metadata.get("title")) for doc in result.documents}
         route_precision, route_recall, route_f1 = scores(expected, selected)
         evidence_precision, evidence_recall, evidence_f1 = scores(expected, evidence_titles)
         content = normalized_text("\n".join(doc.page_content for doc in result.documents))
-        terms = [normalized_text(term) for term in item["evidence_terms"]]
+        terms = [normalized_text(term) for term in item.get("evidence_terms", [])]
         term_hit = (
             sum(term in content for term in terms) / len(terms) if terms else None
         )
@@ -108,7 +135,7 @@ def main() -> int:
     report = {
         "label": args.label,
         "mode": args.mode,
-        "index": "full_docs_v1_local_cosine",
+        "index": args.collection_name,
         "query_count": len(rows),
         "metrics": {
             "auto_route_precision_macro": statistics.fmean(row["route_precision"] for row in auto),
@@ -117,14 +144,23 @@ def main() -> int:
             "positive_route_recall_macro": statistics.fmean(row["route_recall"] for row in positive),
             "positive_evidence_recall_macro": statistics.fmean(row["evidence_recall"] for row in positive),
             "negative_rejection_accuracy": statistics.fmean(not row["selected_titles"] for row in negative),
-            "evidence_term_hit_rate": statistics.fmean(row["term_hit"] for row in term_rows),
+            "evidence_term_hit_rate": (
+                statistics.fmean(row["term_hit"] for row in term_rows)
+                if term_rows
+                else None
+            ),
             "exact_route_set_accuracy": statistics.fmean(set(row["selected_titles"]) == set(row["expected_titles"]) for row in rows),
             "latency_ms_p50": percentile(latencies, 0.5),
             "latency_ms_p95": percentile(latencies, 0.95),
         },
         "queries": rows,
     }
-    destination = root / "eval_results" / f"retriever_eval_{args.label}.json"
+    destination = args.output or Path(
+        "eval_results", f"retriever_eval_{args.label}.json"
+    )
+    if not destination.is_absolute():
+        destination = root / destination
+    destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps({"ok": True, "path": str(destination), **report["metrics"]}))
     return 0

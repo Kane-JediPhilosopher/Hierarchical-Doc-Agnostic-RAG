@@ -30,7 +30,8 @@ flowchart LR
 All team members contributed equally to this project.
 
 This software is released under the [MIT License](LICENSE). The license applies
-to the project code, not to third-party source documents used for testing.
+to the project code, not to the separately licensed third-party documents in
+the optional [`examples/demo_corpus`](examples/demo_corpus) collection.
 
 The implementation refactors an earlier university prototype while preserving
 its intended three-tier architecture. The default index remains tractable and
@@ -99,9 +100,10 @@ The inspection found multiple independent bugs rather than one LangChain bug:
 
 ## Quick start
 
-Python 3.10 or newer is required. Source documents are intentionally not
-distributed with this repository; place PDFs you are permitted to process in a
-local `documents/` directory.
+Python 3.10 or newer is required. You can place your own permitted PDFs in a
+local `documents/` directory, or use the small, separately licensed
+[`examples/demo_corpus`](examples/demo_corpus) collection included for a quick
+trial.
 
 ```powershell
 git clone https://github.com/Kane-JediPhilosopher/Hierarchical-Doc-Agnostic-RAG.git
@@ -119,8 +121,18 @@ $env:PYTHONPATH = "src"
 python scripts/build_full_index.py --documents-directory documents
 ```
 
+For the bundled demo corpus on a fresh checkout:
+
+```powershell
+$env:PYTHONPATH = "src"
+python scripts/build_full_index.py --documents-directory examples/demo_corpus/pdfs `
+  --output-directory examples/demo_corpus/generated/index/v1 `
+  --collection-name demo_corpus_v1_local_cosine
+```
+
 Generated indexes, extracted source text, credentials, and user-provided PDFs
-are ignored by Git.
+are ignored by Git. The curated demo PDFs are tracked intentionally and retain
+their original notices.
 
 ## Offline verification
 
@@ -260,7 +272,10 @@ and results.
 
 ## Data and licensing
 
-This repository does not distribute the PDFs used in the reference evaluation.
-Users are responsible for supplying documents they are permitted to process.
-The MIT License covers the project code only, not third-party documents or
-their extracted contents.
+This repository does not distribute the private PDFs used in the reference
+evaluation. It does include a separate curated demo corpus whose sources,
+checksums, licenses, and attributions are documented in
+[`examples/demo_corpus`](examples/demo_corpus). Users remain responsible for
+ensuring they have permission to process any additional documents. The MIT
+License covers the project code only, not third-party documents or their
+extracted contents.

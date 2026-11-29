@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Callable, Sequence
 from functools import lru_cache
 from pathlib import Path
@@ -26,6 +27,29 @@ def discover_pdfs(directory: str | Path) -> list[Path]:
         ),
         key=lambda path: path.name.casefold(),
     )
+
+
+def pdf_corpus_manifest(directory: str | Path) -> dict:
+    """Return a stable content manifest for the PDFs in ``directory``."""
+
+    files = discover_pdfs(directory)
+    if not files:
+        raise ValueError(f"No PDF files found in {Path(directory)}")
+
+    records = []
+    for path in files:
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        records.append(
+            {
+                "name": path.name,
+                "bytes": path.stat().st_size,
+                "sha256": digest.hexdigest(),
+            }
+        )
+    return {"schema_version": 1, "files": records}
 
 
 @lru_cache(maxsize=1)

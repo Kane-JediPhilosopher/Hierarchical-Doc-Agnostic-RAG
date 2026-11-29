@@ -17,6 +17,7 @@ vector_store/
 various_docs_db/
 live_smoke/
 full_index/
+examples/demo_corpus/generated/
 eval_results/*.jsonl
 eval_results/*.json
 !eval_results/retriever_eval_final.json

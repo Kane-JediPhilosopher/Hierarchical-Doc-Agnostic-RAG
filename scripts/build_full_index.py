@@ -17,7 +17,7 @@ from langchain_core.documents import Document
 
 from hierarchical_rag.hierarchy import SummaryPayload, build_hierarchy
 from hierarchical_rag.indexing import add_documents, create_chroma
-from hierarchical_rag.ingestion import load_pdf_directory
+from hierarchical_rag.ingestion import load_pdf_directory, pdf_corpus_manifest
 from hierarchical_rag.langchain_adapters import LangChainSummarizer
 from hierarchical_rag.local_embeddings import MiniLMEmbeddings
 from hierarchical_rag.local_summarizer import ExtractiveSummarizer
@@ -47,6 +47,13 @@ def write_jsonl(path: Path, records) -> None:
 def read_jsonl(path: Path) -> list[dict]:
     with path.open("r", encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
+
+
+def write_json(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2), encoding="utf-8")
+    os.replace(temporary, path)
 
 
 def cache_key(title: str, text: str) -> str:
@@ -118,12 +125,27 @@ class CheckpointingSummarizer:
         return payload
 
 
-def ensure_source_chunks(documents_dir: Path, source_path: Path) -> list[Document]:
+def ensure_source_chunks(
+    documents_dir: Path, source_path: Path, source_manifest_path: Path
+) -> list[Document]:
+    current_manifest = pdf_corpus_manifest(documents_dir)
     if source_path.exists():
+        if not source_manifest_path.exists():
+            raise RuntimeError(
+                "The persisted source chunks have no corpus manifest and cannot be "
+                "safely matched to the requested PDFs. Choose a new --output-directory."
+            )
+        saved_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
+        if saved_manifest != current_manifest:
+            raise RuntimeError(
+                "The requested PDFs do not match the persisted source chunks. "
+                "Choose a new --output-directory instead of reusing this index."
+            )
         return [document_from_record(record) for record in read_jsonl(source_path)]
 
     chunks = load_pdf_directory(documents_dir)
     write_jsonl(source_path, (document_record(chunk) for chunk in chunks))
+    write_json(source_manifest_path, current_manifest)
     return chunks
 
 
@@ -202,6 +224,15 @@ def parse_args() -> argparse.Namespace:
         default=Path("documents"),
         help="Directory containing user-supplied PDF files (default: ./documents)",
     )
+    parser.add_argument(
+        "--output-directory",
+        type=Path,
+        help="Persisted index directory (default: ./full_index/v1)",
+    )
+    parser.add_argument(
+        "--collection-name",
+        help="Chroma collection name (default: full_docs_v1_<backend>_<metric>)",
+    )
     return parser.parse_args()
 
 
@@ -212,18 +243,25 @@ def main() -> int:
     documents_dir = args.documents_directory
     if not documents_dir.is_absolute():
         documents_dir = project_root / documents_dir
-    root = project_root / "full_index" / INDEX_VERSION
+    root = args.output_directory or Path("full_index") / INDEX_VERSION
+    if not root.is_absolute():
+        root = project_root / root
     source_path = root / "source_chunks.jsonl"
+    source_manifest_path = root / "source_manifest.json"
     suffix = args.summary_backend
     cache_path = root / f"summary_cache_{suffix}.jsonl"
     hierarchy_path = root / f"hierarchy_documents_{suffix}.jsonl"
     metric_suffix = args.distance_metric
     manifest_path = root / f"manifest_{suffix}_{metric_suffix}.json"
     vector_path = root / f"vector_store_{suffix}_{metric_suffix}"
-    collection_name = f"full_docs_{INDEX_VERSION}_{suffix}_{metric_suffix}"
+    collection_name = args.collection_name or (
+        f"full_docs_{INDEX_VERSION}_{suffix}_{metric_suffix}"
+    )
 
     try:
-        chunks = ensure_source_chunks(documents_dir, source_path)
+        chunks = ensure_source_chunks(
+            documents_dir, source_path, source_manifest_path
+        )
         if args.stage == "chunks":
             print(json.dumps({"ok": True, "stage": "chunks", "count": len(chunks)}))
             return 0

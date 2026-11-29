@@ -2,7 +2,7 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from hierarchical_rag.ingestion import discover_pdfs, enrich_pages
+from hierarchical_rag.ingestion import discover_pdfs, enrich_pages, pdf_corpus_manifest
 
 
 def test_pdf_discovery_is_case_insensitive_and_stable(tmp_path):
@@ -10,6 +10,18 @@ def test_pdf_discovery_is_case_insensitive_and_stable(tmp_path):
         (tmp_path / name).touch()
 
     assert [path.name for path in discover_pdfs(tmp_path)] == ["Alpha.PDF", "zeta.pdf"]
+
+
+def test_pdf_corpus_manifest_is_stable_and_content_sensitive(tmp_path):
+    (tmp_path / "zeta.pdf").write_bytes(b"zeta")
+    (tmp_path / "Alpha.PDF").write_bytes(b"alpha")
+
+    first = pdf_corpus_manifest(tmp_path)
+    assert [item["name"] for item in first["files"]] == ["Alpha.PDF", "zeta.pdf"]
+    assert first == pdf_corpus_manifest(tmp_path)
+
+    (tmp_path / "zeta.pdf").write_bytes(b"changed")
+    assert first != pdf_corpus_manifest(tmp_path)
 
 
 def test_ocr_runs_only_for_blank_pages_and_page_numbers_are_human_facing():
